@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imtiyaz Hariyani, PhD · Computational Biology</title>
-<meta name="description" content="Imtiyaz Hariyani builds bioinformatics software for single-cell genomics and studies the evolution of gene expression. Explore his research, code and interactive tools.">
+<meta name="description" content="Imtiyaz Hariyani builds software and AI tools for analyzing genomic and single-cell data. Explore his research, code and interactive tools.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232437c6'/%3E%3Ctext x='5' y='23' font-family='Georgia' font-size='20' fill='white'%3EIH%3C/text%3E%3C/svg%3E">
 <style>
 :root{--ink:#142033;--muted:#475567;--blue:#2344c8;--line:#d5dbe1;--paper:#fbfbf8;--serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
@@ -31,9 +31,41 @@ h1{font-size:clamp(78px,7.75vw,111px);letter-spacing:-.058em;line-height:.91;mar
 .actions .link{gap:8px}
 .meta{gap:8px;font-size:14px;color:var(--muted);margin-top:24px}
 .meta .icon{width:16px}
-figure{position:relative;width:100%}canvas{width:100%;display:block;aspect-ratio:580/441}
-figcaption{display:flex;justify-content:center;gap:10px;align-items:center;font:11px/1.4 var(--mono);color:#586575;margin-top:7px}
-#colors{background:transparent;border:0;padding:6px 3px;color:var(--blue);cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:3px}
+figure{position:relative;width:100%;align-self:center}
+#helix{display:block;width:100%;aspect-ratio:600/330;touch-action:pan-y;cursor:grab}
+#helix:active{cursor:grabbing}
+figcaption{max-width:464px;margin:0 auto;display:grid;gap:13px;font-size:14px}
+.name-notes{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.name-notes button, #play{font:inherit;background:none;cursor:pointer;color:var(--ink);padding:0}
+.name-notes button{border:1px solid #cfd7e5;border-radius:7px;display:grid;justify-items:center;align-content:center;background:#ffffffa3;min-height:62px;gap:5px;transition:background .18s,transform .18s}
+.name-notes b{font:500 23px/1 var(--serif)}
+.name-notes small{font:11px/1 var(--mono);color:#556379;letter-spacing:.04em}
+.name-notes button:hover{border-color:var(--blue);transform:translateY(-2px)}
+.name-notes button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue);transform:translateY(-3px);box-shadow:0 4px 10px #2446bf1c}
+.name-notes button[aria-pressed=true] small{color:#fff}
+.player,.status{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.player{font-weight:550;letter-spacing:-.015em}
+#play{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;color:var(--blue);border:0;border-radius:30px;padding:6px 11px;min-height:33px;background:#e9edff;font-size:13px}
+#play:hover{background:#dbe3ff}
+#play svg{width:14px;height:14px;fill:currentColor}
+.status{font:12px var(--mono);color:var(--muted)}
+#residue{color:var(--blue);font-weight:600}
+.atlas-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 19px}
+.atlas-links a{display:block;border:1px solid #d0e4e0;border-radius:8px;background:#f3faf8;padding:10px 13px;color:#075f56}
+.atlas-links a:hover{background:#e8f6f2;text-decoration:none}
+.atlas-links b{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.atlas-links span{display:block;font:12px/1.5 var(--mono);margin-top:3px}
+.metrics{display:flex;gap:20px;justify-content:space-between;max-width:420px;margin-top:auto;padding-top:17px;border-top:1px solid var(--line)}
+.metrics b,.metrics small{display:block}.metrics b{font:30px/1.2 var(--serif);color:#67439a;letter-spacing:-.02em}.metrics small{color:var(--muted);font-size:13px}
+#teArt{background:#fff0e7} #cnnArt{background:#f3ecff}
+#uci ul{max-width:770px;list-style:none;padding:0;margin:12px 0 16px}
+#uci li{padding:0 0 0 17px;margin:0 0 10px;position:relative;color:var(--muted)}
+#uci li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:#2a50c6}
+#uci strong{font-weight:600;color:var(--ink)}
+@media(max-width:1020px){.name-notes{gap:4px}.status{font-size:11px}.player{font-size:13px}.atlas-links{gap:8px}.atlas-links a{padding:8px}.atlas-links span{font-size:11px}.metrics{gap:7px}.metrics b{font-size:26px}}
+@media(max-width:760px){.hero figure{max-width:500px;margin-top:26px}#play{min-height:38px}.hero figcaption{font-size:14px}}
+@media(max-width:420px){.name-notes b{font-size:20px}.name-notes small{font-size:10px}.name-notes button{min-height:55px}.player{font-size:13px}.status{font-size:10px}#play{font-size:12px;padding:5px 9px}.atlas-links b{font-size:14px}}
+@media(max-width:366px){.status{flex-direction:column;align-items:start}.name-notes{gap:3px}.name-notes small{font-size:9px}.metrics small{font-size:11px}.metrics b{font-size:23px}.atlas-links b{font-size:13px}.atlas-links span{font-size:10px}.player{font-size:12px}#play{font-size:11px}}
 section:not(.hero){padding:46px 0 64px;border-top:1px solid var(--line)}
 .bar,footer{justify-content:space-between;gap:14px}
 h2{font-size:clamp(37px,3.8vw,52px);letter-spacing:-.043em;line-height:1.1}
@@ -46,7 +78,7 @@ h2{font-size:clamp(37px,3.8vw,52px);letter-spacing:-.043em;line-height:1.1}
 .project-body{padding:26px 28px 28px;flex:1;display:flex;flex-direction:column}
 .project-body h3{font-size:25px;line-height:1.25;letter-spacing:-.04em;font-weight:600}
 .project-body p,.job p{color:var(--muted);margin:12px 0 24px}
-.project-body .label{font-size:11px;margin-bottom:12px}
+.project-body p+p{margin-top:-10px}.project-body .label{font-size:11px;margin-bottom:12px}
 .project-body .social{margin-top:auto;gap:18px;flex-wrap:wrap}
 .paper,.job{display:grid;grid-template-columns:21% 1fr auto;gap:18px;align-items:baseline;padding:25px 0;border-top:1px solid var(--line)}
 .paper h3{font-size:clamp(21px,2vw,27px);line-height:1.27;letter-spacing:-.02em}
@@ -66,7 +98,7 @@ footer{padding:26px 0;border-top:1px solid var(--line);font-size:13px;color:var(
 .wrap{width:89%;max-width:575px}header{height:auto;flex-direction:column;align-items:start;gap:18px;padding:21px 0 16px}nav{width:100%;justify-content:space-between;gap:6px;font-size:14px}
 .hero{display:flex;flex-direction:column;padding:42px 0 30px;align-items:stretch}
 h1{font-size:clamp(68px,16vw,87px);margin:17px 0 20px}.intro{font-size:18px}
-figure{max-width:440px;align-self:center;margin-top:26px}figcaption{margin-top:0;font-size:10px}
+
 .actions{margin-top:22px;gap:22px}.meta{margin-top:18px}.btn{padding:11px 16px}
 section:not(.hero){padding:34px 0 40px}.bar{margin-bottom:24px;align-items:start;flex-wrap:wrap;gap:12px}
 .projects{grid-template-columns:1fr;gap:20px}.project-body h3{font-size:23px}.project-body .social{gap:12px 20px}
@@ -93,11 +125,17 @@ section:not(.hero){padding:34px 0 40px}.bar{margin-bottom:24px;align-items:start
 <section class="hero" aria-label="Introduction">
 <div><div class="label">Computational biologist</div>
 <h1>Imtiyaz<br>Hariyani<span class="degree">PhD</span></h1>
-<p class="intro">I build software for single-cell genomics and study how gene expression evolves across species.</p>
+<p class="intro">I build software and AI tools for analyzing genomic and single-cell data.</p>
 <div class="actions"><a class="btn" href="#projects">Explore my work <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a><a class="link" href="https://github.com/imtiyazhariyani"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
 <div class="meta"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> San Francisco Bay Area, CA</div></div>
-<figure><canvas id="map" width="1160" height="882" role="img" aria-label="Illustration of a single-cell map with colored clusters, generated from simulated points."></canvas>
-<figcaption>Simulated single-cell map <span aria-hidden="true">/</span> <button type="button" id="colors">Color by position</button></figcaption></figure>
+<figure aria-labelledby="surname">
+<canvas id="helix" aria-label="Interactive DNA helix. Choose a letter below to highlight its three bases." width="1200" height="660" role="img"></canvas>
+<figcaption>
+<div class="player"><span id="surname">My surname in amino acids</span>
+<button type="button" id="play" aria-label="Play my surname as a melody"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="playicon" d="M4 2L14 8 4 14Z"/></svg><span>Play melody</span></button></div>
+<div class="name-notes" role="group" aria-label="Select a letter to hear its note and see one possible DNA codon" id="keys"></div>
+<div class="status"><span id="residue" aria-live="polite">CAC → Histidine</span><span>Tap a letter or drag the helix</span></div>
+</figcaption></figure>
 </section>
 <section id="projects">
 <div class="bar"><h2>Selected projects</h2><a class="link" href="https://github.com/imtiyazhariyani?tab=repositories">All repositories <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
@@ -105,17 +143,38 @@ section:not(.hero){padding:34px 0 40px}.bar{margin-bottom:24px;align-items:start
 <article class="project">
 <div class="art" aria-hidden="true"><svg viewBox="0 0 560 151" id="network"><defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".9" fill="#294dc4" opacity=".22"/></pattern></defs><rect width="560" height="151" fill="url(#dots)"/></svg></div>
 <div class="project-body"><div class="label">AI prototype &nbsp; / &nbsp; Python · Scanpy</div><h3>SingleCellAgent</h3>
-<p>Can an AI agent tell when a dataset supports a biological comparison? I’m building a prototype that turns questions into Scanpy workflows and checks the assumptions behind each analysis.</p>
+<p>Can an AI agent tell when the data support a biological comparison? I built a prototype with Claude that turns research questions into reproducible Scanpy workflows and runs automated checks on the results.</p>
+<p>One question I’m exploring is how to flag a study with thousands of cells but too few independent samples to support a conclusion.</p>
 <div class="social"><a class="link" href="https://github.com/imtiyazhariyani/SingleCellAgent">View on GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div></div>
 </article>
 <article class="project">
 <div class="art alt" aria-hidden="true"><svg viewBox="0 0 560 151" id="ridges"></svg></div>
 <div class="project-body"><div class="label">Research software &nbsp; / &nbsp; R · Shiny</div><h3>Drosophila expression atlas</h3>
-<p>I analyzed 106,328 nuclei from two fruit fly species to study how gene expression changes across cell types. Explore individual genes in our lab’s ovary browser or download the analysis scripts.</p>
-<div class="social"><a class="link" href="https://ranzlab-server.bio.uci.edu/Drosophila_snRNA-seq_Gene_Expression_Browser_Ovary/">Open browser <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-<a class="link" href="https://doi.org/10.5281/zenodo.16622709">Archived code <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-<a class="link" href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1273697">Data <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div></div>
-</article></div>
+<p>Explore gene expression across 106,328 nuclei from three strains of two fruit fly species. Choose a tissue to compare a gene across cell types and strains in our interactive browsers.</p>
+<div class="atlas-links">
+<a href="https://ranzlab-server.bio.uci.edu/Drosophila_snRNA-seq_Gene_Expression_Browser_Testis/"><b>Testis <svg class="icon" aria-hidden="true"><use href="#out"/></svg></b><span>40,274 nuclei</span></a>
+<a href="https://ranzlab-server.bio.uci.edu/Drosophila_snRNA-seq_Gene_Expression_Browser_Ovary/"><b>Ovary <svg class="icon" aria-hidden="true"><use href="#out"/></svg></b><span>66,054 nuclei</span></a>
+</div>
+<div class="social"><a class="link" href="https://github.com/Ranz-Lab/drosophila-snRNAseq">View on GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a><a class="link" href="https://doi.org/10.5281/zenodo.16622709">Archived release <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+<a class="link" href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1273697">Raw data <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+<a class="link" href="https://doi.org/10.1371/journal.pbio.3003869">Paper <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div></div>
+</article>
+<article class="project">
+<div class="art" aria-hidden="true"><svg viewBox="0 0 560 151" id="teArt"></svg></div>
+<div class="project-body"><div class="label">Transposable elements &nbsp; / &nbsp; snRNA-seq · CUT&amp;Tag</div><h3>When do transposons turn on?</h3>
+<p>I combined a strain-matched genome assembly with single-nucleus RNA sequencing and chromatin profiles to study transposable element (TE) expression at 9,466 individual loci in the <i>Drosophila</i> testis.</p>
+<p>Retrotransposon expression peaked in spermatocytes, while DNA transposons were more active in the surrounding cyst cells.</p>
+<div class="social"><a class="link" href="https://github.com/Ranz-Lab/drosophila-w1118-TE">View on GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+<a class="link" href="https://ranzlab-server.bio.uci.edu/Drosophila_snRNA-seq_TE_Expression_Browser/">TE browser <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+<a class="link" href="https://escholarship.org/uc/item/23q1m69q">Dissertation <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div></div>
+</article>
+<article class="project">
+<div class="art" aria-hidden="true"><svg viewBox="0 0 560 151" id="cnnArt"></svg></div>
+<div class="project-body"><div class="label">Deep learning &nbsp; / &nbsp; PyTorch · scATAC-seq</div><h3>Predicting gene expression from chromatin accessibility</h3>
+<p>How much can open chromatin tell us about the genes a cell expresses? I trained a convolutional neural network (CNN) in PyTorch to predict gene expression from single-cell ATAC-seq profiles of human oligodendrocytes.</p>
+<div class="metrics"><div><b>652</b><small>Genes</small></div><div><b>5,400+</b><small>Cells</small></div><div><b>0.039</b><small>Test MSE</small></div></div>
+</div></article>
+</div>
 </section>
 <section id="publications" class="work">
 <div class="bar"><h2>Selected publications</h2><a class="link" href="https://scholar.google.com/citations?user=xJCm3cEAAAAJ&amp;hl=en">Google Scholar <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
@@ -124,8 +183,17 @@ section:not(.hero){padding:34px 0 40px}.bar{margin-bottom:24px;align-items:start
 </section>
 <section id="experience" class="work">
 <div class="bar"><h2>Experience</h2></div>
-<article class="job"><time>2021 – 2026</time><div><h3>University of California, Irvine</h3><div class="role">PhD in Biological Sciences · Functional Genomics Lab</div><p>I built workflows for genome assembly, annotation and single-nucleus sequencing, processed 4.76 billion reads and mentored six undergraduate researchers.</p></div></article>
-<article class="job"><time>Summer 2026</time><div><h3>Zoetis</h3><div class="role">Bioinformatics Intern · Veterinary Medicine R&amp;D</div><p>I integrated and validated MAST and NEBULA in a single-cell pipeline, documented both methods for scientists and cut runtime by 30% by running analyses in parallel.</p></div></article>
+<article class="job" id="uci"><time>2021 – 2026</time><div><h3>University of California, Irvine</h3><div class="role">PhD in Biological Sciences · Functional Genomics Lab · José M. Ranz</div>
+<p>I used single-cell genomics to study how cells regulate genes and transposable elements during sperm and egg development in <i>Drosophila melanogaster</i> and <i>D. simulans</i>.</p>
+<ul>
+<li><strong>Comparative genomics.</strong> I led a 10-person research team, designed single-nucleus RNA-seq experiments and built pipelines to process 4.76 billion reads. About 40% of genes that differed between species did so in just one cell type.</li>
+<li><strong>Transposable elements.</strong> I mapped expression to individual transposon copies and combined those measurements with H3K9me2 chromatin profiles. I then compared the two species and found that TE expression was more conserved in ovarian cells than in testis cells.</li>
+<li><strong>Bioinformatics software.</strong> I built genome assembly and annotation pipelines in Python, R and Bash, integrated single-nucleus RNA and ATAC data, and developed R Shiny tools for exploring gene expression.</li>
+<li><strong>Protein networks.</strong> I analyzed interaction and expression data for 357 seminal fluid proteins to study how gene age relates to tissue specificity and protein function.</li>
+<li><strong>Mentorship.</strong> I mentored 16 undergraduates across fly husbandry, dissections, lab experiments, data analysis and online databases. Six worked with me on computational analyses.</li>
+</ul>
+<a class="link" href="https://escholarship.org/uc/item/23q1m69q">View dissertation <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div></article>
+<article class="job"><time>Summer 2026</time><div><h3>Zoetis</h3><div class="role">Bioinformatics Intern · Veterinary Medicine R&amp;D</div><p>I integrated and validated MAST and NEBULA in a single-cell pipeline, documented both methods for scientists and used parallel processing to cut runtime by 30%.</p></div></article>
 <article class="job"><time>Summer 2024</time><div><h3>Amgen</h3><div class="role">NGS Bioinformatics Intern · Drug Discovery &amp; Research Data Science</div><p>I built a DNA variant-calling workflow on AWS that the drug discovery team adopted. It achieved over 90% precision and sensitivity in benchmarking.</p></div></article>
 <article class="job"><time>2019 – 2021</time><div><h3>New York University Abu Dhabi</h3><div class="role">Bioinformatician · Evolutionary Genomics Lab</div><p>I developed and maintained whole-genome and RNA sequencing workflows, from read quality control to variant calling and gene expression analysis.</p></div></article>
 </section>
@@ -135,37 +203,144 @@ section:not(.hero){padding:34px 0 40px}.bar{margin-bottom:24px;align-items:start
 <footer><span>© Imtiyaz Hariyani</span><a href="#top">Back to top ↑</a></footer>
 </div>
 <script>
-/* Illustrative point cloud only. No experimental observations are plotted here. */
-const canvas=document.getElementById('map'),ctx=canvas.getContext('2d'),button=document.getElementById('colors');
-let seed=82647,gradient=false;
-function random(){seed=seed*16807%2147483647;return seed/2147483647}
-const parts=[
-[133,143,68,28,-.76,1040,'#6749d4'],[116,185,37,21,-.35,420,'#8257d8'],
-[218,135,47,23,.55,580,'#4e78f2'],[270,169,62,47,-.43,1330,'#264ce2'],
-[333,125,66,34,-.68,1000,'#126dab'],[371,73,42,27,-.35,580,'#1687b1'],
-[420,157,37,22,.39,360,'#1c978a'],[461,196,57,44,.42,1080,'#039683'],
-[498,242,38,22,1.1,370,'#21aa89'],[520,125,23,14,-.25,180,'#6ab548'],
-[354,220,45,32,.01,670,'#32aeb6'],[373,278,69,27,.72,850,'#ef7651'],
-[424,328,35,34,.72,570,'#e45243'],[271,278,42,27,-.39,480,'#db5397'],
-[218,315,44,32,-.66,680,'#c34291'],[161,355,53,23,-.55,470,'#ab4aaf'],
-[108,280,41,24,.6,440,'#e09d26'],[67,246,27,12,.43,170,'#f3aa1c'],
-[280,375,25,18,.6,210,'#6870d8'],[221,51,20,13,.05,130,'#549cd2']];
-const points=[];
-for(const [cx,cy,w,h,a,n,c] of parts){
-for(let j=0;j<n;j++){
-const t=random()*Math.PI*2,r=Math.pow(random(),.64)*(1+random()**9*.57),u=Math.cos(t)*r,v=Math.sin(t)*r;
-let x=cx+w*u*Math.cos(a)-h*v*Math.sin(a),y=cy+w*u*Math.sin(a)+h*v*Math.cos(a);
-let X=x+9*Math.sin(y/30)+5*Math.cos((x+y)/22),Y=y+10*Math.sin(x/34)+6*Math.sin((y-x)/23)+4*Math.sin(x/13);
-points.push([X,Y,random()*1.05+.72,c,.52+.44*random()]);
-}}
-const ramp=ctx.createLinearGradient(65,30,500,385);
-['#42268e','#3b57de','#04958f','#7eb544','#eaa225'].forEach((c,i)=>ramp.addColorStop(i/4,c));
-function draw(){
-ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,580,441);
-for(const [x,y,r,c,op] of points){ctx.beginPath();ctx.fillStyle=gradient?ramp:c;ctx.globalAlpha=op;ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
-button.textContent=gradient?'Color by cluster':'Color by position';
+/* HARIYANI, spelled with one-letter amino acid codes. One illustrative codon
+   per letter. The six musical pitches are an artistic mapping. */
+(()=>{
+const letters=[
+ ['H','CAC','Histidine',329.63],['A','GCT','Alanine',392],
+ ['R','CGT','Arginine',493.88],['I','ATC','Isoleucine',523.25],
+ ['Y','TAC','Tyrosine',659.25],['A','GCT','Alanine',392],
+ ['N','AAC','Asparagine',440],['I','ATC','Isoleucine',523.25]
+];
+const canvas=document.getElementById('helix'),ctx=canvas.getContext('2d');
+const keys=document.getElementById('keys'),player=document.getElementById('play');
+const readout=document.getElementById('residue');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let index=0,phase=-.57,target=phase,frame=null,drag=null,playing=false,timer,audio,master;
+const buttons=letters.map(([l,c,n],i)=>{
+ const b=document.createElement('button');
+ b.type='button';b.innerHTML='<b>'+l+'</b><small>'+c+'</small>';
+ b.setAttribute('aria-label',l+', '+n+', DNA codon '+c+', position '+(i+1));
+ b.title=n+' · '+c;
+ b.onclick=()=>{stop();select(i,true)};
+ keys.append(b);return b
+});
+const tau=2*Math.PI,step=tau/10.5,lean=-.279,spacing=22.6;
+function getPoint(t,side){
+ const a=phase+step*t+side*Math.PI;
+ return [spacing*(t-11.5),69*Math.cos(a),Math.sin(a)];
 }
-draw();button.onclick=()=>{gradient=!gradient;draw()};
+function line(x1,y1,x2,y2,w,color){
+ ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+}
+function color(k,z){
+ const base=k===0?[29,66,201]:[0,144,139],fade=(1-z)*.28;
+ return 'rgb('+base.map(v=>Math.round(v+(251-v)*fade)).join(',')+')'
+}
+function draw(){
+ const d=canvas.width/600;
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,600,330);ctx.lineCap='round';
+ ctx.translate(300,165);ctx.rotate(lean);
+ const objects=[];
+ for(let j=0;j<24;j++){
+  const selected=Math.floor(j/3)===index;
+  for(let k=0;k<2;k++){
+   const [x,y,z]=getPoint(j,k);
+   objects.push({z:z*.39,draw:()=>{
+    const c=selected?'#fa7142':k?'#73cfc0':'#87a3f6';
+    if(Math.abs(y)>6)line(x,y,x,Math.sign(y)*5,selected?9:6,c);
+    
+   }})
+  }
+ }
+ for(let k=0;k<2;k++){
+  for(let j=-6;j<282;j++){
+   const a=getPoint(j/12,k),b=getPoint((j+1)/12,k);
+   const z=(a[2]+b[2])*.5;
+   objects.push({z:z*1.01,draw:()=>{
+    const w=13+z*3;
+    line(a[0],a[1],b[0],b[1],w,color(k,z))
+   }})
+  }
+  for(let j=0;j<24;j++){
+   const [x,y,z]=getPoint(j,k);const active=Math.floor(j/3)===index;
+   objects.push({z:2+z*.1,draw:()=>{
+    ctx.fillStyle=active?'#e95828':color(k,z);
+    ctx.beginPath();ctx.arc(x,y,(active?8.5:6.5)+z*1.4,0,tau);ctx.fill();
+    ctx.fillStyle=active?'#fff8e9':'rgba(255,255,255,.73)';
+    ctx.beginPath();ctx.arc(x,y,active?3.8:2.3,0,tau);ctx.fill()
+   }})
+  }
+ }
+ objects.sort((a,b)=>a.z-b.z).forEach(x=>x.draw());
+}
+function animate(){
+ frame=null;phase+=(target-phase)*.16;
+ if(Math.abs(target-phase)<.003||reduce.matches)phase=target;
+ else frame=requestAnimationFrame(animate);
+ draw()
+}
+function move(){if(!frame)frame=requestAnimationFrame(animate)}
+function tone(hz){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+ try{
+ if(!audio){audio=new AC();master=audio.createGain();master.gain.value=.15;master.connect(audio.destination)}
+ if(audio.state==='suspended')audio.resume().catch(()=>{});
+ const t=audio.currentTime;
+ for(const [multiple,volume,decay] of [[1,.75,1.3],[2,.18,.68],[3,.045,.39]]){
+  const osc=audio.createOscillator(),gain=audio.createGain();
+  osc.frequency.value=hz*multiple;osc.connect(gain);gain.connect(master);
+  gain.gain.setValueAtTime(.00001,t);
+  gain.gain.exponentialRampToValueAtTime(volume,t+.013);
+  gain.gain.exponentialRampToValueAtTime(.00001,t+decay);
+  osc.start(t);osc.stop(t+decay+.02)
+ }
+ }catch(e){/* Visual controls also work without audio. */}
+}
+function select(i,sound){
+ index=i;
+ const [l,c,n,hz]=letters[i];
+ readout.textContent=c+' → '+n;
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ const delta=(-step*(i*3+1)-phase);
+ target=phase+Math.atan2(Math.sin(delta),Math.cos(delta));
+ if(sound)tone(hz);move()
+}
+function state(on){
+ playing=on;player.querySelector('span').textContent=on?'Stop':'Play melody';
+ player.setAttribute('aria-label',on?'Stop melody':'Play my surname as a melody');
+ document.getElementById('playicon').setAttribute('d',on?'M3 3H13V13H3Z':'M4 2L14 8 4 14Z')
+}
+function stop(){clearTimeout(timer);state(false)}
+player.onclick=()=>{
+ if(playing){stop();return}
+ state(true);let i=0;
+ function tick(){if(i===8){stop();return}select(i++,true);timer=setTimeout(tick,510)}
+ tick()
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+canvas.onpointerdown=e=>{
+ stop();canvas.setPointerCapture(e.pointerId);target=phase;
+ drag={x:e.clientX,y:e.clientY,start:phase}
+};
+canvas.onpointermove=e=>{
+ if(!drag)return;
+ target=drag.start+((e.clientX-drag.x)*.025+(e.clientY-drag.y)*.018);
+ move()
+};
+canvas.onpointerup=e=>{
+ if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6){
+  const rect=canvas.getBoundingClientRect();
+  const x=600*(e.clientX-rect.left)/rect.width-300,y=330*(e.clientY-rect.top)/rect.height-165;
+  const n=Math.floor(((x*Math.cos(lean)+y*Math.sin(lean))/spacing+12)/3);
+  select(Math.max(0,Math.min(n,7)),true)
+ }
+ drag=null
+};
+canvas.onlostpointercapture=canvas.onpointercancel=()=>{drag=null};
+select(0,false);draw()
+})();
 function add(id,tag,attrs){
 const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
 for(const key in attrs)el.setAttribute(key,attrs[key]);
@@ -189,6 +364,33 @@ let y=68+j*5.7-52*bell(156+j*3,24+j*.8)-28*bell(280-j,40)-68*bell(401-j*2,27)-11
 d+=(x===-2?'M':'L')+x+' '+y.toFixed(1)
 }
 add('ridges','path',{d:d+'V200H-2Z',stroke:'#047d75',fill:'#def3ec','stroke-width':1.25,opacity:.56+.022*j})
+}
+// Decorative genome tracks and convolutional feature maps.
+for(let j=0;j<5;j++){
+ const y=20+j*28;
+ add('teArt','line',{x1:0,x2:560,y1:y,y2:y,stroke:'#e6a88a','stroke-width':1.4});
+ for(let k=0;k<13;k++){
+  if((j*11+k*7)%9<3)continue;
+  const x=k*46+(k*7+j*13)%20-13,w=12+((k+j*7)*3)%23;
+  const fill=['#bd5230','#eb9268','#ffb779','#ed6f41'][(j+k)%4];
+  add('teArt','path',{d:'M'+x+' '+(y-6)+'h'+w+'l6 6 -6 6h-'+w+'Z',fill:fill})
+ }
+}
+for(let j=0;j<3;j++){
+ const a=[56,240,390][j],b=[255,403,528][j];
+ add('cnnArt','path',{d:'M'+a+' '+(15+j*13)+' L'+b+' '+(27+j*15)+' V'+(121-j*14)+' L'+a+' '+(138-j*13)+'Z',fill:'#cabbf4',opacity:.45,stroke:'#9576c9','stroke-dasharray':'4 4'})
+}
+for(let j=0;j<4;j++){
+ const n=[9,7,5,3][j],width=11*n;
+ for(let k=0;k<4-j;k++){
+  const x=[40,230,387,508][j]+10*k,y=(151-width)/2-3*k;
+  const shade=['#efe5ff','#d4bdfb','#a989ee','#835bcf','#6740a6'];
+  add('cnnArt','rect',{x:x-3,y:y-3,width:width+5,height:width+5,fill:'#fbf8ff',stroke:'#9678cf',rx:3});
+  for(let i=0;i<n;i++)for(let l=0;l<n;l++){
+   const level=Math.floor((Math.cos(i*1.3+j)+Math.sin(l*.9-i+k)+2)*1.23);
+   add('cnnArt','rect',{x:x+l*11,y:y+i*11,width:10,height:10,rx:1,fill:shade[level]})
+  }
+ }
 }
 </script>
 </body></html>
